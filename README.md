@@ -44,7 +44,7 @@ DiabeticRetinopathy/
     └── DR_grading/
 ```
 
-> **Protocol:** Training uses only `regular-fundus-training`; triage and temperature-scaling thresholds are calibrated strictly on `regular-fundus-validation`; `Online-Challenge1&2-Evaluation` is evaluated once as the untouched official held-out test set using pixel-predicted quality scores ($\hat{q}_1, \hat{q}_2, u_{\text{opt}}$) with zero human quality labels at test time.
+> **Protocol:** Training uses only `regular-fundus-training`; triage and temperature-scaling thresholds are calibrated strictly on `regular-fundus-validation`; `Online-Challenge1&2-Evaluation` is evaluated once as the untouched official held-out test set using pixel-predicted quality scores ($\hat{q}_1$, $\hat{q}_2$, $u_{\text{opt}}$) with zero human quality labels at test time.
 
 ---
 
@@ -89,14 +89,14 @@ python evaluate_benchmark.py --seeds 42 43 44 45 46
 ```
 
 ### 4.2 Two-Stage Cause-Specific Clinical Triage (Stage 1 Gate & Stage 2 Routing)
-Calibrates Stage 1 safety thresholds ($\tau_{\text{total}}, \tau_{\text{floor}}$ at target missed-referable rates $\varepsilon \in \{1\%, 2\%, 3\%\}$) and Stage 2 routing thresholds ($\tau_{\text{opt}}, \tau_{\text{clin}}$) strictly on `regular-fundus-validation`, then evaluates Pathways I–IV and external-reference validity on the official test set:
+Calibrates Stage 1 safety thresholds ($\tau_{\text{total}}$, $\tau_{\text{floor}}$ at target missed-referable rates $\varepsilon$ of 1%, 2%, 3%) and Stage 2 routing thresholds ($\tau_{\text{opt}}$, $\tau_{\text{clin}}$) strictly on `regular-fundus-validation`, then evaluates Pathways I–IV and external-reference validity on the official test set:
 
 ```bash
 python evaluate_triage.py --seeds 42 43 44 45 46 --q_mode learned
 ```
 
 ### 4.3 End-to-End Pixel-Level Optical & Pathological Intervention
-Applies progressive Gaussian defocus blur directly to View-2 test images, re-estimates $(\hat{q}_2, u_{\text{opt}})$ from degraded pixels, and verifies orthogonality between optical inadequacy ($u_{\text{opt}}$) and clinical boundary ambiguity ($u_{\text{clinical}}$):
+Applies progressive Gaussian defocus blur directly to View-2 test images, re-estimates ($\hat{q}_2$, $u_{\text{opt}}$) from degraded pixels, and verifies orthogonality between optical inadequacy ($u_{\text{opt}}$) and clinical boundary ambiguity ($u_{\text{clinical}}$):
 
 ```bash
 python evaluate_intervention.py --seeds 42 43 44 --split test
